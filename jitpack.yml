@@ -1,0 +1,5 @@
+# JitPack builds the library from a tag (v<VERSION_NAME>) the first time an app asks for it.
+jdk:
+  - openjdk21
+install:
+  - ./gradlew :debugtools:publishToMavenLocal -x :debugtools:detekt --stacktrace

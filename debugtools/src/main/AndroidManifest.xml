@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- Opens from the app's settings entry, the side handle or strip, or its own launcher icon. An app names
+             the icon by overriding debug_tools_launcher_label; its own task per app, so two apps never share it.
+             Merged into debug builds only: :app takes this module with debugImplementation. -->
+        <activity
+            android:name=".ui.DebugToolsActivity"
+            android:exported="true"
+            android:icon="@drawable/debug_tools_icon"
+            android:label="@string/debug_tools_launcher_label"
+            android:roundIcon="@drawable/debug_tools_icon"
+            android:taskAffinity="${applicationId}.debugtools"
+            android:theme="@style/DebugTools.Sheet"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

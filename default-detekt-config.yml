@@ -1,0 +1,449 @@
+comments:
+  KDocReferencesNonPublicProperty:
+    active: false
+  CommentOverPrivateProperty:
+    active: false
+  UndocumentedPublicClass:
+    active: false #todo true
+  UndocumentedPublicProperty:
+    active: false #todo true
+  UndocumentedPublicFunction:
+    active: false #todo true
+  OutdatedDocumentation:
+    active: false #todo true
+  EndOfSentenceFormat:
+    active: false #todo true
+  CommentOverPrivateFunction:
+    active: false #todo true
+
+complexity:
+  active: false
+  LongParameterList:
+    active: false # todo true
+    functionThreshold: 15 #todo default 4
+  NestedBlockDepth:
+    threshold: 10 #todo 4
+  LabeledExpression:
+    active: false
+  LongMethod:
+    active: false # todo true
+    threshold: 200 # todo 60
+  CognitiveComplexMethod:
+    active: false # todo true
+  StringLiteralDuplication:
+    active: false # todo true
+    excludes: [ '**/test/**', '**/*Test.kt', '**/*Spec.kt' ]
+    ignoreAnnotation: true
+    ignoreStringsRegex: '$^'
+  ComplexInterface:
+    active: false # todo true
+    includeStaticDeclarations: false
+    includePrivateDeclarations: false
+  CyclomaticComplexMethod:
+    active: false # todo true
+    ignoreSingleWhenExpression: true
+  LargeClass:
+    active: false # todo true
+    excludes: [ '**/test/**', '**/*.Test.kt', '**/*.Spec.kt' ]
+  MethodOverloading:
+    active: true
+  TooManyFunctions:
+    active: false # todo true
+    thresholdInClasses: 20
+    thresholdInFiles: 20
+    excludes: [ '**/test/**', '**/functionalTest/**' ]
+  ComplexCondition:
+    active: false # todo true
+
+coroutines:
+  active: true
+  GlobalCoroutineUsage:
+    active: true
+  RedundantSuspendModifier:
+    active: true
+  SleepInsteadOfDelay:
+    active: true
+  SuspendFunWithFlowReturnType:
+    active: true
+
+exceptions:
+  PrintStackTrace:
+    active: false
+  SwallowedException:
+    active: false
+  TooGenericExceptionCaught:
+    active: false
+  InstanceOfCheckForException:
+    active: true
+  NotImplementedDeclaration:
+    active: false #todo true
+  ObjectExtendsThrowable:
+    active: true
+  RethrowCaughtException:
+    active: true
+  ReturnFromFinally:
+    active: true
+  ThrowingExceptionFromFinally:
+    active: true
+  ThrowingExceptionInMain:
+    active: true
+  ThrowingExceptionsWithoutMessageOrCause:
+    active: true
+  ThrowingNewInstanceOfSameException:
+    active: true
+
+empty-blocks:
+  EmptyFunctionBlock:
+    active: false #todo true
+  EmptyCatchBlock:
+    active: false #todo true
+  EmptyWhenBlock:
+    active: false #todo true
+  EmptyElseBlock:
+    active: false #todo true
+  EmptyDefaultConstructor:
+    active: false #todo true
+
+formatting:
+  active: true
+  android: false
+  autoCorrect: true
+  FunctionName:
+    active: false #todo true
+  PropertyName:
+    active: false #todo true
+  BinaryExpressionWrapping:
+    active: true
+  SpacingAroundComma:
+    active: false
+  BlankLineBeforeDeclaration:
+    active: false
+  ConditionWrapping:
+    active: true
+  Filename:
+    active: false
+  FunctionSignature:
+    active: false
+  MaximumLineLength:
+    active: false
+  MultilineExpressionWrapping:
+    active: false
+  MultilineLoop:
+    active: true
+  NoEmptyFirstLineInClassBody:
+    active: false
+  StringTemplateIndent:
+    active: false
+  ValueArgumentComment:
+    active: false
+  ClassName:
+    active: false #todo true
+  NoConsecutiveComments:
+    active: false #todo true
+  PackageName:
+    active: false #todo true
+  DiscouragedCommentLocation:
+    active: false #todo true
+  IfElseWrapping:
+    active: false #todo true
+
+naming:
+  ClassNaming:
+    ignoreAnnotated: [ 'org.junit.jupiter.api.Nested' ]
+  VariableNaming:
+    active: false #todo true
+  PackageNaming:
+    active: false #todo true
+  FunctionMaxLength:
+    active: false #todo true
+  FunctionNaming:
+    active: false #todo true
+    excludes: [ ]
+    ignoreAnnotated: [ 'Test', 'ParameterizedTest', 'RepeatedTest', 'TestFactory' ]
+  ConstructorParameterNaming:
+    active: false #todo true
+  FunctionParameterNaming:
+    active: false #todo true
+  MatchingDeclarationName:
+    active: false #todo true
+  TopLevelPropertyNaming:
+    constantPattern: '[a-z][_A-Za-z0-9]*|[A-Z][_A-Z0-9]*'
+  InvalidPackageDeclaration:
+    active: true
+    excludes: [ '**/build-logic/**/*.kt', '**/*.kts' ]
+  NoNameShadowing:
+    active: true
+  NonBooleanPropertyPrefixedWithIs:
+    active: true
+  VariableMaxLength:
+    active: true
+  VariableMinLength:
+    active: true
+
+performance:
+  UnnecessaryPartOfBinaryExpression:
+    active: false #todo true
+  SpreadOperator:
+    active: false #todo true
+    excludes: [ '**/test/**', '**/functionalTest/**' ]
+  ForEachOnRange:
+    active: false
+
+potential-bugs:
+  LateinitUsage:
+    active: false #todo true and discuss with the team
+    ignoreAnnotated: [ 'Inject' ]
+  AvoidReferentialEquality:
+    active: true
+  DontDowncastCollectionTypes:
+    active: true
+  ElseCaseInsteadOfExhaustiveWhen:
+    active: true
+  ExitOutsideMain:
+    active: false
+  HasPlatformType:
+    active: true
+  IgnoredReturnValue:
+    active: true
+  ImplicitUnitReturnType:
+    active: true
+  MapGetWithNotNullAssertionOperator:
+    active: true
+  UnconditionalJumpStatementInLoop:
+    active: true
+  UnreachableCatchBlock:
+    active: true
+  UnsafeCast:
+    active: true
+    excludes: [ '**/test/**', '**/*.Test.kt', '**/*.Spec.kt' ]
+  UselessPostfixExpression:
+    active: true
+  ImplicitDefaultLocale:
+    active: false #todo true
+  CastToNullableType:
+    active: false #todo true
+  MissingPackageDeclaration:
+    active: false #todo true
+
+style:
+  AlsoCouldBeApply:
+    active: false
+  UtilityClassWithPublicConstructor:
+    active: false #todo true
+  FunctionOnlyReturningConstant:
+    active: false #todo true
+  SerialVersionUIDInSerializableClass:
+    active: false #todo true
+  UseIfInsteadOfWhen:
+    active: false #todo true
+  StringShouldBeRawString:
+    active: false #todo true
+  MayBeConst:
+    active: false #todo true
+  SpacingBetweenPackageAndImports:
+    active: false #todo true
+  UnusedPrivateProperty:
+    active: false #todo true
+  UnusedParameter:
+    active: false #todo true
+  MultilineRawStringIndentation:
+    active: false #todo true
+  DataClassShouldBeImmutable:
+    active: false #todo true
+  DataClassContainsFunctions:
+    active: false #todo true
+  UnnecessaryParentheses:
+    active: false #todo true
+  ExpressionBodySyntax:
+    active: false #todo true
+  BracesOnIfStatements:
+    active: true
+    singleLine: 'consistent'
+    multiLine: 'consistent'
+  BracesOnWhenStatements:
+    active: false #todo true
+  CanBeNonNullable:
+    active: true
+  CascadingCallWrapping:
+    active: false #todo true
+  ClassOrdering:
+    active: false #todo true
+  CollapsibleIfStatements:
+    active: false #todo true
+  DestructuringDeclarationWithTooManyEntries:
+    active: true
+  EqualsOnSignatureLine:
+    active: true
+  ExplicitCollectionElementAccessMethod:
+    active: true
+  ExplicitItLambdaParameter:
+    active: false #todo true
+  ForbiddenComment:
+    active: false #todo true
+    comments:
+      - value: 'FIXME:'
+        reason: 'Forbidden FIXME todo marker in comment, please fix the problem.'
+      - value: 'STOPSHIP:'
+        reason: 'Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code.'
+      - value: 'TODO:'
+        reason: 'Forbidden TODO todo marker in comment, please do the changes.'
+      - value: '@author'
+        reason: 'Authors are not recorded in KDoc.'
+      - value: '@requiresTypeResolution'
+        reason: 'Use @RequiresTypeResolution annotation on the class instead.'
+    excludes: [ '**/detekt-rules-style/**/ForbiddenComment.kt' ]
+  ForbiddenImport:
+    active: true
+    imports:
+      - value: 'org.assertj.core.api.Assertions'
+        reason: 'Import Assertions.assertThat instead.'
+      - value: 'org.junit.jupiter.api.Assertions*'
+        reason: 'Use AssertJ assertions instead.'
+      - value: 'org.junit.jupiter.api.assertAll'
+        reason: 'Use AssertJ assertSoftly instead.'
+      - value: 'org.junit.jupiter.api.assertThrows'
+        reason: 'Use AssertJ assertThatCode { }.isInstanceOf() or assertThatExceptionOfType().isThrownBy { } instead.'
+      - value: 'org.junit.jupiter.api.assertDoesNotThrow'
+        reason: 'Use AssertJ assertThatCode { }.doesNotThrowAnyException() instead.'
+      # These don't have AssertJ alternatives, so just allow them:
+      #- value: 'org.junit.jupiter.api.fail'
+      #- value: 'org.junit.jupiter.api.assertTimeout'
+      #- value: 'org.junit.jupiter.api.assertTimeoutPreemptively'
+      - value: 'java.util.stream.*'
+        reason: "Use Kotlin's sequences instead."
+  ForbiddenMethodCall:
+    active: true
+    methods:
+      - 'kotlin.io.print'
+      - 'kotlin.io.println'
+      - 'java.net.URL.openStream'
+      - 'java.lang.Class.getResourceAsStream'
+      - 'java.lang.ClassLoader.getResourceAsStream'
+      - 'org.jetbrains.kotlin.diagnostics.DiagnosticUtils.getLineAndColumnInPsiFile'
+  ForbiddenVoid:
+    active: true
+  MagicNumber:
+    active: false #todo true
+    excludes: [ '**/test/**', '**/*Test.kt', '**/*Spec.kt' ]
+    ignorePropertyDeclaration: true
+    ignoreAnnotation: true
+    ignoreEnums: true
+    ignoreNumbers:
+      - '-1'
+      - '0'
+      - '1'
+      - '2'
+      - '100'
+      - '1000'
+  MandatoryBracesLoops:
+    active: true
+  MaxLineLength:
+    active: false #todo true
+    excludes: [ '**/test/**', '**/*Test.kt', '**/*Spec.kt' ]
+    excludeCommentStatements: true
+  NestedClassesVisibility:
+    active: true
+  ObjectLiteralToLambda:
+    active: true
+  PreferToOverPairSyntax:
+    active: true
+  RedundantExplicitType:
+    active: true
+  RedundantHigherOrderMapUsage:
+    active: true
+  RedundantVisibilityModifierRule:
+    active: true
+  ReturnCount:
+    active: false #todo true
+    excludeGuardClauses: true
+  TrimMultilineRawString:
+    active: false #todo true
+  UnderscoresInNumericLiterals:
+    active: false #todo true
+  UnnecessaryAnnotationUseSiteTarget:
+    active: true
+  UnnecessaryBackticks:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryInnerClass:
+    active: true
+    ignoreAnnotated: [ 'Nested' ]
+  UnusedPrivateMember:
+    active: false #todo true
+    allowedNames: '(_|ignored|expected)'
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseEmptyCounterpart:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
+  UseIsNullOrEmpty:
+    active: true
+  UseLet:
+    active: false #todo true
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  VarCouldBeVal:
+    active: true
+    ignoreAnnotated: [ 'Parameter' ]
+  WildcardImport:
+    active: true
+    excludeImports: [ ]
+
+TwitterCompose:
+  CompositionLocalAllowlist:
+    active: true
+    # You can optionally define a list of CompositionLocals that are allowed here
+    # LocalBottomBarClearance: how much room the floating bottom bar takes at the bottom of
+    # the window. Ambient on purpose — every screen under the store host needs it, and the
+    # same screens are also reachable from routes that have no bottom bar, where it is 0.
+    allowedCompositionLocals: LocalBottomBarClearance
+  CompositionLocalNaming:
+    active: true
+  ContentEmitterReturningValues:
+    active: false #TODO true
+    # You can optionally add your own composables here
+    # contentEmitters: MyComposable,MyOtherComposable
+  ModifierComposable:
+    active: false
+  ModifierMissing:
+    active: false #TODO true
+  ModifierReused:
+    active: true
+  ModifierWithoutDefault:
+    active: true
+  MultipleEmitters:
+    active: false #TODO true
+    # You can optionally add your own composables here
+    # contentEmitters: MyComposable,MyOtherComposable
+  MutableParams:
+    active: false #TODO true
+  ComposableNaming:
+    active: false #TODO true
+    # You can optionally disable the checks in this rule for regex matches against the composable name (e.g. molecule presenters)
+    # allowedComposableFunctionNames: .*Presenter,.*MoleculePresenter
+  ComposableParamOrder:
+    active: false #TODO true
+  PreviewNaming:
+    active: true
+  PreviewPublic:
+    active: true
+    # You can optionally disable that only previews with @PreviewParameter are flagged
+    # previewPublicOnlyIfParams: false
+  RememberMissing:
+    active: false #TODO true
+  UnstableCollections:
+    active:  false #TODO true
+  ViewModelForwarding:
+    active: false
+  ViewModelInjection:
+    active: false

@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="12dp"
+    android:height="12dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <!-- An arrow into a tray: import use cases from files. -->
+  <path
+      android:pathData="M12,3a1,1 0,0 1,1 1v8.59l2.3,-2.3a1,1 0,1 1,1.4 1.42l-4,4a1,1 0,0 1,-1.4 0l-4,-4a1,1 0,1 1,1.4 -1.42l2.3,2.3V4a1,1 0,0 1,1 -1zM4,15a1,1 0,0 1,1 1v3h14v-3a1,1 0,1 1,2 0v3a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2v-3a1,1 0,0 1,1 -1z"
+      android:fillColor="#FF000000"/>
+</vector>
