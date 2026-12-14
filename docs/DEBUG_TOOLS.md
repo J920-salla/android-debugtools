@@ -18,6 +18,7 @@ each change on the way: every change between two releases ships under the next n
 
 | Version | What changed |
 |---|---|
+| 2.0.3 | Two APIs whose betas share a host prefix are told apart by the pasted path |
 | 2.0.2 | Apps on compileSdk 35 or 36 can take it (the AAR asked for 37) |
 | 2.0.1 | Built for Java 17, so apps that compile on JDK 17 (with kapt) can take it |
 | 2.0 | First public version. Hosts with quick servers, environment and platform; request log and mocks; app events; cache per API and endpoint; app version and force update; storage; the onboarding summary switch; the WebViews' requests and events; a folding JSON viewer; use cases. Each app passes its own APIs, beta host names, header names, Cloudflare domains and file names ("What each app passes") |

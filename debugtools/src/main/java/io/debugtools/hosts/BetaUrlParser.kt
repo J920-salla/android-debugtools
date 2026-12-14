@@ -75,9 +75,9 @@ class BetaUrlParser(targets: List<ApiTarget>) {
 
     private fun fromUrl(url: HttpUrl): Resolution? {
         val port = if (url.port == HttpUrl.defaultPort(url.scheme)) "" else ":${url.port}"
-        fromHost(url.host, url.scheme, port)?.let { return it }
-
         val segments = url.pathSegments.filter { it.isNotEmpty() }
+        fromHost(url.host, url.scheme, port, segments)?.let { return it }
+
         val origin = "${url.scheme}://${url.host}$port/"
         for (target in hashTargets) {
             val beta = target.beta!!
@@ -90,13 +90,19 @@ class BetaUrlParser(targets: List<ApiTarget>) {
         return null
     }
 
-    /** A beta host says by its prefix which API it is, whatever path was pasted after it. */
-    private fun fromHost(host: String, scheme: String, port: String): Resolution? {
+    /**
+     * A beta host says by its prefix which API it is, whatever path was pasted after it. When several APIs share
+     * that prefix (`api-` for two APIs on one host), the one whose path word is in [segments] wins, else the first.
+     */
+    private fun fromHost(host: String, scheme: String, port: String, segments: List<String> = emptyList()): Resolution? {
         val lower = host.lowercase()
-        val (prefix, target) = prefixes.firstOrNull { (prefix, target) ->
+        val matches = prefixes.filter { (prefix, target) ->
             lower.startsWith(prefix) && lower.endsWith(".${target.beta!!.domain}") &&
                 isHash(lower.removePrefix(prefix).substringBefore('.'))
-        } ?: return null
+        }
+        val longest = matches.firstOrNull()?.first?.length ?: return null
+        val sameLength = matches.filter { it.first.length == longest }
+        val (prefix, target) = sameLength.firstOrNull { (_, target) -> target.beta!!.pathSegment in segments } ?: sameLength.first()
         val path = target.beta!!.prefixes.entries.first { it.key.lowercase() == prefix }.value
         return Resolution.Url(target, "$scheme://$lower$port/$path")
     }

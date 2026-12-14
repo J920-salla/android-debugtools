@@ -128,4 +128,30 @@ class BetaUrlParserTest {
         assertEquals("https://api.example.com/admin/v3/", other.parse("https://api.example.com/admin/v3/orders").urls[merchant])
         assertTrue("Content's prefixes mean nothing to it", other.parse("gist-$hash").isEmpty)
     }
+
+    @Test
+    fun `two APIs on one beta host are told apart by the pasted path`() {
+        val admin = ApiTarget(
+            key = "admin",
+            label = "Admin API",
+            beta = BetaHost(domain = "example.group", prefixes = mapOf("api-" to "admin/v2/"), pathSegment = "admin", versioned = true),
+        )
+        val ui = ApiTarget(
+            key = "ui",
+            label = "UI API",
+            beta = BetaHost(domain = "example.group", prefixes = mapOf("api-" to "ui/v1/"), pathSegment = "ui", versioned = true),
+        )
+        val parser = BetaUrlParser(listOf(admin, ui))
+        val hash = "5580bac7720f86a0e4a5b94dfab6ccfc"
+
+        assertEquals(
+            mapOf(ui to "https://api-$hash.example.group/ui/v1/"),
+            parser.parse("https://api-$hash.example.group/ui/v1/").urls,
+        )
+        assertEquals(
+            mapOf(admin to "https://api-$hash.example.group/admin/v2/"),
+            parser.parse("https://api-$hash.example.group/admin/v2/orders").urls,
+        )
+        assertEquals("the host alone names the first", mapOf(admin to "https://api-$hash.example.group/admin/v2/"), parser.parse("api-$hash").urls)
+    }
 }
