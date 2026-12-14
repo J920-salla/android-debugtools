@@ -172,7 +172,7 @@ class DebugToolsActivity : ComponentActivity() {
         }
         setContent {
             val theme = DebugTools.config?.theme
-            if (theme != null) theme { Sheet() } else DebugToolsTheme { Sheet() }
+            if (theme != null) theme.Content { Sheet() } else DebugToolsTheme { Sheet() }
         }
     }
 

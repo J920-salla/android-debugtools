@@ -18,6 +18,7 @@ each change on the way: every change between two releases ships under the next n
 
 | Version | What changed |
 |---|---|
+| 2.1.0 | `DebugToolsConfig.theme` is an `AppTheme`, not a composable lambda, so apps built without the Compose compiler can install the tools (2.0.x crashed them at launch) |
 | 2.0.3 | Two APIs whose betas share a host prefix are told apart by the pasted path |
 | 2.0.2 | Apps on compileSdk 35 or 36 can take it (the AAR asked for 37) |
 | 2.0.1 | Built for Java 17, so apps that compile on JDK 17 (with kapt) can take it |
@@ -289,7 +290,8 @@ at startup and adds `DebugTools.interceptor(<its targets>)` first on each OkHttp
 | `cfAccessHostSuffixes` | Domains behind Cloudflare Access | None |
 | `storageName`, `caseFiles` | Names of the prefs files and case files; never change an app's once testers used it | `debug_tools`, `debug` |
 | `serverPresets` | The flavors' servers, one tap away | No quick servers |
-| `onSessionReset`, `clearHttpCache`, `localizeContext`, `theme`, `appVersion`, `appBuild`, `storageFiles`, `openScreen`, `forceOnboarding` | The app's own hooks and values | That feature does nothing or is hidden |
+| `theme` (`AppTheme`) | The app's theme around the tools' screen | A plain Material theme |
+| `onSessionReset`, `clearHttpCache`, `localizeContext`, `appVersion`, `appBuild`, `storageFiles`, `openScreen`, `forceOnboarding` | The app's own hooks and values | That feature does nothing or is hidden |
 
 An example: a shop app with two servers, `store` (betas at `api-<hash>.beta.example.com/store/v1/` and
 `web-<hash>.beta.example.com/api/v1/`) and `content` (`gist-<hash>.beta.example.com/`), and a search proxy:

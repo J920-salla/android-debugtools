@@ -46,8 +46,12 @@ data class DebugToolsConfig(
     val clearHttpCache: () -> Unit = {},
     /** Gives the tools' screen the app's language, as the app's own activities get it. */
     val localizeContext: (Context) -> Context = { it },
-    /** The app's own theme, so the tools look like the app; a plain Material theme when null. */
-    val theme: (@Composable (content: @Composable () -> Unit) -> Unit)? = null,
+    /**
+     * The app's own theme, so the tools look like the app; a plain Material theme when null. An interface, not a
+     * composable lambda: an app built without the Compose compiler sees a composable lambda as another type, and
+     * would not find this constructor at run time.
+     */
+    val theme: AppTheme? = null,
     /** The build's version name and build number, shown beside the fields that replace them. */
     val appVersion: String = "",
     val appBuild: String = "",
@@ -80,6 +84,14 @@ data class DebugToolsConfig(
     /** How the app's use-case files are named (`<name>.<tag>-case.json`). Never change an app's either. */
     val caseFiles: CaseFileNames = CaseFileNames(),
 )
+
+/** The app's theme around the tools' screen (`DebugToolsConfig.theme`). */
+interface AppTheme {
+
+    /** Draws [content] inside the app's theme. */
+    @Composable
+    fun Content(content: @Composable () -> Unit)
+}
 
 /** One boolean in one of the app's preferences files. */
 data class PrefFlag(val file: String, val key: String)
